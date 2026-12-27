@@ -3,6 +3,7 @@ import Section from "@/components/common/Section";
 import { josefin } from "@/app/fonts";
 import InView from "../animated/InView";
 import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/content/projects";
 
 export default function Projects() {
@@ -77,6 +78,15 @@ export default function Projects() {
                           </div>
                         </div>
                         <div className="flex-1 mt-auto p-3 md:p-10">
+                          {project.slug && (
+                            <Link
+                              href={`/projects/${project.slug}`}
+                              className="bg-gray-200 bg-opacity-30 text-white rounded px-5 py-3 mr-3 hover:bg-opacity-50 transition-colors duration-300"
+                            >
+                              Read more
+                              <span className="sr-only"> about {project.name}</span>
+                            </Link>
+                          )}
                           {project.link && (
                             <a
                               href={project.link}
