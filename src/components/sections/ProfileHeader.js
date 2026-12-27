@@ -38,7 +38,7 @@ export default function ProfileHeader() {
                           className={`text-6xl font-bold tracking-wide in-up-right ${josefin.className}`}
                           style={{ animationDelay: "0s" }}
                         >
-                          Hi I&apos;m James!
+                          Hi I&apos;m James Plant!
                         </h1>
                         <h2
                           className="text-4xl font-semibold tracking-wide mt-10 in-up-right"

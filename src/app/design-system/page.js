@@ -142,7 +142,7 @@ export default function DesignSystem() {
                   style={{ animationDelay: "1s" }}
                 >
                   {[
-                    "Next.js 14 · App Router",
+                    "Next.js 16 · App Router",
                     "Tailwind CSS 3.4",
                     "Montserrat + Josefin Sans",
                     "Dark background",

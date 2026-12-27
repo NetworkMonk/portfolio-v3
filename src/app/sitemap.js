@@ -1,4 +1,4 @@
-const baseUrl = "https://jamesplant.me";
+const baseUrl = "https://www.jamesplant.me";
 
 export default function sitemap() {
   const lastModified = new Date();

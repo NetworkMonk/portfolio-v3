@@ -10,8 +10,22 @@ import Testimonials from "@/components/sections/Testimonials";
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
-    name: "James Plant | UK-Based Freelance Shopify, E-Commerce & Bespoke Web Application Developer",
-    image: "https://jamesplant.me/img/james-plant.png",
+    "@type": "Person",
+    name: "James Plant",
+    url: "https://www.jamesplant.me",
+    image: "https://www.jamesplant.me/img/cartoon-profile-image.png",
+    jobTitle: "Senior Full-Stack Developer",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Essex",
+      addressCountry: "GB",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/james-plant-7ab317b/",
+      "https://github.com/NetworkMonk",
+      "https://www.instagram.com/networkmonkey/",
+      "https://www.facebook.com/james.plant.31/",
+    ],
     description:
       "UK-based freelance developer with 20+ years of experience building Shopify stores, e-commerce solutions, and bespoke web applications. Expert in Next.js, React, and modern web technologies, delivering tailored solutions for businesses.",
   };
