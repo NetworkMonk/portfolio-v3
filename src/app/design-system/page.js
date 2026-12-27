@@ -726,7 +726,7 @@ export default function DesignSystem() {
                   Technologies Used
                 </h5>
                 <div className="mt-2">
-                  {["Next.js", "Hygraph", "Tailwind"].map((tech) => (
+                  {["Next.js", "React", "Tailwind"].map((tech) => (
                     <span
                       key={tech}
                       className="inline-block text-sm mr-3 mb-3"
@@ -982,12 +982,12 @@ export default function DesignSystem() {
             </ol>
           </Specimen>
 
-          <Specimen label="Adding a card gradient" note="Config and CMS have to agree">
+          <Specimen label="Adding a card gradient" note="Map and content have to agree">
             <div className="text-sm text-gray-200 flex flex-col gap-4">
               <p>
-                Card gradients are keyed by a string stored in Hygraph, so
-                adding one means a new entry in the backgrounds map in
-                Projects.js and a matching value in the CMS.
+                Card gradients are keyed by a string on each project in
+                src/content/projects.js, so adding one means a new entry in the
+                backgrounds map in Projects.js and a matching value there.
               </p>
               <p className="text-xs text-gray-300">
                 Tailwind scans source files for literal class names, so the

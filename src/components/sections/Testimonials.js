@@ -4,40 +4,9 @@ import Container from "../common/Container";
 import Section from "../common/Section";
 import { josefin } from "@/app/fonts";
 import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import { testimonials } from "@/content/testimonials";
 
-const getTestimonials = async () => {
-  const response = await fetch(
-    "https://api-eu-west-2.hygraph.com/v2/cly38j74i00f307w7tb295z6r/master",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      next: { revalidate: 3600 },
-      body: JSON.stringify({
-        query: `{
-          testimonials {
-            id
-            position
-            company
-            content
-            publishedAt
-            author
-          }
-        }
-      `,
-      }),
-    }
-  );
-
-  const { data } = await response.json();
-  return data.testimonials;
-};
-
-export default async function Testimonials() {
-  const reviews = await getTestimonials();
-
+export default function Testimonials() {
   return (
     <div id="testimonials">
       <Section>
@@ -57,7 +26,7 @@ export default async function Testimonials() {
                 I&apos;m incredibly grateful for the following recommendations.
               </p>
               <div className="lg:flex flex-wrap -mx-3">
-                {reviews.map((review, reviewIndex) => {
+                {testimonials.map((review, reviewIndex) => {
                   return (
                     <div key={reviewIndex} className="lg:w-1/3 p-3">
                       <figure
@@ -92,7 +61,7 @@ export default async function Testimonials() {
                             <p>{review.author}</p>
                             <p className="text-xs text-gray-400 font-medium">
                               {review.position}
-                              {review.company && review.company !== "" && (
+                              {review.company && (
                                 <>{` - ${review.company}`}</>
                               )}
                             </p>
