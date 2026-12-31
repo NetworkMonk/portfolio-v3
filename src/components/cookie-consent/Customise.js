@@ -36,7 +36,7 @@ export function Customise({ onSet, defaultValues }) {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-50 flex items-center justify-center sm:p-2"
+      className="focus-dark fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-50 flex items-center justify-center sm:p-2"
       style={{ zIndex: "2000" }}
     >
       <div className="max-w-2xl mx-auto">
@@ -50,9 +50,9 @@ export function Customise({ onSet, defaultValues }) {
           </div>
           <div className="flex-1 overflow-y-auto">
             <div className="font-medium text-black text-sm mb-3">
-              We use cookies to enhance your browsing experience, serve
-              personalised ads or content and analyse our traffic. By clicking
-              &quot;Accept All&quot;, you consent to our use of cookies.
+              We use cookies to enhance your browsing experience and analyse our
+              traffic. By clicking &quot;Accept All&quot;, you consent to our
+              use of cookies.
             </div>
             <div className="font-medium text-black text-sm mb-5">
               You will find more information about all the cookies we use under

@@ -1,20 +1,9 @@
-const baseUrl = "https://www.jamesplant.me";
+import { games } from "@/config/games";
+import { siteUrl } from "@/config/site";
 
 export default function sitemap() {
-  const lastModified = new Date();
-
-  return [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/design-system`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  return ["", games.orbitalWarfare.page, "/privacy"].map((path) => ({
+    url: `${siteUrl}${path}`,
+    lastModified: new Date(),
+  }));
 }
