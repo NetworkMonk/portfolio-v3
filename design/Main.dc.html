@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>James Plant, games</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+<style>
+body{margin:0;background:#020409}
+a{color:inherit}a:hover{color:inherit;text-decoration-thickness:3px}
+:focus-visible{outline:3px solid #ffb35c;outline-offset:3px}
+input[type=range]{accent-color:#56cdea;width:100%;height:44px;margin:0;cursor:pointer}
+button{font:inherit;cursor:pointer}
+.row:hover{background:#d5e0e3}
+</style>
+</helmet>
+<div style="font-family: Gabarito, system-ui, sans-serif; font-size: 20px; line-height: 1.5; color: #d3e2ea; background: #020409; overflow: hidden">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 20px clamp(20px, 5vw, 72px); position: relative; z-index: 2">
+<a href="#top" style="font-size: 24px; font-weight: 700; color: #ffffff; text-decoration: none; padding: 8px 0">James Plant</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 18px">
+<a href="#games" style="padding: 10px 0; text-decoration: none">Games</a>
+<a href="#builds" style="padding: 10px 0; text-decoration: none">Other builds</a>
+<a href="#about" style="padding: 10px 0; text-decoration: none">About</a>
+<a href="https://www.thebeardeddeveloper.co.uk/" style="padding: 10px 0">Hire me</a>
+</nav>
+</header>
+
+<section id="top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 8px clamp(20px, 5vw, 72px) 72px">
+<div style="flex: 2 1 360px; min-width: 0; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(64px, 8.2vw, 124px); line-height: 0.92; font-weight: 800; letter-spacing: -0.03em; color: #ffffff">I make games.</h1>
+<p style="margin: 0; max-width: 24em; font-size: 22px">My latest is Orbital Warfare: artillery in orbit, where gravity bends every shot. This is a tiny version of it. Try to hit the pink platform.</p>
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 440px">
+<label style="display: grid; grid-template-columns: 72px minmax(0, 1fr) 56px; align-items: center; gap: 12px">
+<span>Angle</span>
+<input type="range" min="180" max="359" step="1" value="{{angle}}" onChange="{{setAngle}}">
+<span style="font-variant-numeric: tabular-nums; color: #ffffff">{{angleText}}</span>
+</label>
+<label style="display: grid; grid-template-columns: 72px minmax(0, 1fr) 56px; align-items: center; gap: 12px">
+<span>Power</span>
+<input type="range" min="40" max="100" step="1" value="{{power}}" onChange="{{setPower}}">
+<span style="font-variant-numeric: tabular-nums; color: #ffffff">{{powerText}}</span>
+</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<button type="button" onClick="{{fire}}" style="min-height: 60px; padding: 0 44px; border: 0; font-size: 24px; font-weight: 800; color: #020409; background: #56cdea; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)">Fire</button>
+<a href="https://orbital-warfare-production.up.railway.app/" style="font-size: 20px; font-weight: 500; color: #ffffff; padding: 12px 0">Play the full game</a>
+</div>
+<p role="status" style="margin: 0; min-height: 60px; max-width: 24em; color: #ffc98a">{{message}}</p>
+</div>
+
+<div style="flex: 3 1 560px; min-width: 0">
+<svg viewBox="-54 0 954 720" role="img" aria-label="An orange star with three orbits. Your blue platform is lower right, the pink target is upper left." style="display: block; width: 100%; height: auto; overflow: visible">
+<defs><radialGradient id="glow"><stop offset="0.25" stop-color="#e8752a" stop-opacity="0.55"></stop><stop offset="1" stop-color="#e8752a" stop-opacity="0"></stop></radialGradient></defs>
+<g fill="none" stroke="#5d7685" stroke-width="1.5" stroke-dasharray="9 8">
+<ellipse cx="430" cy="350" rx="200" ry="140"></ellipse>
+<ellipse cx="430" cy="350" rx="330" ry="230"></ellipse>
+<ellipse cx="430" cy="350" rx="480" ry="335"></ellipse>
+</g>
+<circle cx="430" cy="350" r="190" fill="url(#glow)"></circle>
+<circle cx="430" cy="350" r="70" fill="#5a2208" stroke="#ff9d4d" stroke-width="3"></circle>
+<path d="{{contours}}" fill="none" stroke="#f08a3c" stroke-width="2.5"></path>
+<path d="{{oldTrails}}" fill="none" stroke="#56cdea" stroke-width="2" opacity="0.35"></path>
+<path d="{{trail}}" fill="none" stroke="#56cdea" stroke-width="4" stroke-linecap="round"></path>
+<g transform="translate(130 255)" fill="none" stroke="#f0709c" stroke-width="3">
+<path d="M-34 -8h20v16h-20zM14 -8h20v16h-20zM-14 0h28M-9 -9h18v18h-18z" transform="rotate(28)"></path>
+<path d="M-46 -30v-16h16M46 -30v-16h-16M-46 30v16h16M46 30v16h-16"></path>
+</g>
+<text x="130" y="336" text-anchor="middle" font-size="26" fill="#f58bb0">Target</text>
+<g transform="translate(760 590)" fill="none" stroke="#56cdea" stroke-width="3">
+<circle r="74" stroke-width="1.5" stroke-dasharray="2 7"></circle>
+<path d="M-34 -8h20v16h-20zM14 -8h20v16h-20zM-14 0h28M-9 -9h18v18h-18z"></path>
+<path d="M0 -20V-108M-8 -94L0 -108L8 -94" transform="{{aim}}"></path>
+</g>
+<text x="760" y="704" text-anchor="middle" font-size="26" fill="#7fdcf2">You</text>
+<sc-if value="{{hit}}" hint-placeholder-val="{{ false }}"><g fill="none" stroke="#ffd9a8" stroke-width="4"><circle cx="130" cy="255" r="58"></circle><circle cx="130" cy="255" r="84" stroke-width="2"></circle></g></sc-if>
+</svg>
+</div>
+</section>
+
+<section id="games" style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding: 56px clamp(20px, 5vw, 72px) 112px">
+<img src="images/orbital.jpg" alt="Orbital Warfare mid-round: four coloured shots curving around an orange star and a ringed planet" style="flex: 3 1 480px; min-width: 0; width: 100%; aspect-ratio: 1211 / 908; object-fit: cover; border: 1px solid #35505f; box-sizing: border-box">
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.02em; color: #ffffff">Orbital Warfare</h2>
+<p style="margin: 0">Four platforms, last one standing wins. Every map is a new star system, some with two stars. Everyone fires at once, and nothing shows you where your shot will go.</p>
+<p style="margin: 0">Play friends or bots in your browser. It’s free and there’s no sign-up.</p>
+<p style="margin: 0; color: #9fb6c3">I designed and directed it. The code, visuals and sound were made with Claude.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="https://orbital-warfare-production.up.railway.app/" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; font-weight: 700; color: #020409; background: #56cdea; text-decoration: none; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)">Play Orbital Warfare</a>
+<a href="OrbitalWarfare.dc.html" style="padding: 12px 0; font-weight: 500; color: #ffffff">Trick shots and how I made it</a>
+</div>
+</div>
+</section>
+
+<section style="background: #c99f78; color: #24170d">
+<img src="images/drive.jpg" alt="DRIVE: a small green 4x4 parked by a campfire in a low-poly forest clearing" style="display: block; width: 100%; min-height: 380px; aspect-ratio: 1280 / 688; object-fit: cover">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px 64px; padding: 56px clamp(20px, 5vw, 72px) 72px">
+<h2 style="margin: 0; flex: 1 1 300px; font-size: clamp(72px, 11vw, 168px); line-height: 0.85; font-weight: 800; letter-spacing: -0.04em">DRIVE</h2>
+<div style="flex: 1 1 340px; max-width: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<p style="margin: 0; font-size: 22px">My CV as a driving game. Take the 4x4 around the course and pass the milestones of my career on the way. Made in Unity.</p>
+<a href="https://drive.jamesplant.me/" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; font-weight: 700; color: #ffffff; background: #8a2c25; text-decoration: none; border-radius: 6px">Play DRIVE</a>
+</div>
+</div>
+</section>
+
+<section style="background: #17305c; color: #dfe9fb; padding: 72px clamp(20px, 5vw, 72px) 0; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 64px">
+<div style="flex: 1 1 380px; min-width: 0; align-self: center; padding-bottom: 72px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.02em; color: #ffffff">Next, a spaceflight sim</h2>
+<p style="margin: 0; font-size: 22px; max-width: 22em">Build a ship, fly it around a real-scale solar system, and bring up to three friends. It doesn’t have a name yet.</p>
+</div>
+<svg viewBox="0 0 700 440" aria-hidden="true" style="flex: 1 1 480px; min-width: 0; display: block; height: auto; overflow: visible">
+<circle cx="370" cy="620" r="390" fill="#2a539b"></circle>
+<circle cx="370" cy="620" r="404" fill="none" stroke="#7ea6ea" stroke-width="2"></circle>
+<path d="M-60 440A466 466 0 0 1 800 440" fill="none" stroke="#a9c5f5" stroke-width="2" stroke-dasharray="9 8"></path>
+<g transform="translate(211 182) rotate(-20)" fill="#17305c" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"><path d="M-14 -10v-44h24v44M-14 10v44h24v-44M-14 -32h24M-14 32h24"></path><path d="M-42 -12h64l26 12l-26 12h-64zM-42 -8l-16 -8v32l16 -8M4 -12v24"></path></g>
+</svg>
+</section>
+
+<section id="builds" style="background: #e6edef; color: #14252d; padding: 96px clamp(20px, 5vw, 72px)">
+<h2 style="margin: 0 0 32px; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Other things I’ve built</h2>
+<div style="border-top: 2px solid #14252d">
+<sc-for list="{{builds}}" as="b" hint-placeholder-count="5">
+<a class="row" href="{{b.href}}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 40px; padding: 22px 8px; border-bottom: 1px solid #9fb0b6; text-decoration: none">
+<span style="flex: 1 1 280px; font-size: 28px; line-height: 1.2; font-weight: 700">{{b.name}}</span>
+<span style="flex: 2 1 320px">{{b.about}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="about" style="background: #ffffff; color: #14252d; padding: 96px clamp(20px, 5vw, 72px) 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 80px">
+<h2 style="margin: 0; flex: 3 1 420px; min-width: 0; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">I started out making indie games, spent 20 years building for the web, and now I’m making games again.</h2>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0">I’m James, a developer in Essex. By day I run The Bearded Developer, where I look after online shops and the systems behind them.</p>
+<p style="margin: 0"><a href="https://www.thebeardeddeveloper.co.uk/" style="font-weight: 700">Hire me for e-commerce and integrations</a></p>
+<p style="margin: 0"><a href="mailto:jamesplant@gmail.com" style="font-weight: 700">Email me about games</a></p>
+</div>
+</div>
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 88px; font-size: 18px">
+<span style="padding: 10px 0">© 2026 James Plant</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 28px">
+<a href="https://www.github.com/NetworkMonk/" style="padding: 10px 0">GitHub</a>
+<a href="https://www.linkedin.com/in/james-plant-7ab317b/" style="padding: 10px 0">LinkedIn</a>
+<a href="https://www.instagram.com/networkmonkey/" style="padding: 10px 0">Instagram</a>
+</span>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4304}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { angle: 298, power: 60, pts: [], shown: 0, old: [], hit: false, message: 'Set your shot, then fire.' };
+    this.contours = this.makeContours();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  makeContours() {
+    let d = '';
+    [58, 45, 32, 18].forEach((r, k) => {
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60 * Math.PI * 2;
+        const q = r + Math.sin(t * 3 + k * 1.7) * 4.5 + Math.sin(t * 7 + k) * 2.2;
+        d += (i ? 'L' : 'M') + (430 + Math.cos(t) * q).toFixed(1) + ' ' + (350 + Math.sin(t) * q).toFixed(1);
+      }
+      d += 'Z';
+    });
+    return d;
+  }
+  simulate(angle, power) {
+    const a = angle * Math.PI / 180, v = power / 10;
+    let vx = Math.sin(a) * v, vy = -Math.cos(a) * v, x = 760, y = 590, near = 1e9;
+    const pts = [[x, y]];
+    for (let i = 0; i < 900; i++) {
+      const dx = 430 - x, dy = 350 - y, d = Math.hypot(dx, dy);
+      if (d < 70) return { pts, end: 'star' };
+      const g = 2500 / (d * d * d);
+      vx += dx * g; vy += dy * g; x += vx; y += vy;
+      pts.push([x, y]);
+      const t = Math.hypot(130 - x, 255 - y);
+      near = Math.min(near, t);
+      if (t < 32) return { pts, end: 'hit' };
+      if (x < -700 || x > 1500 || y < -600 || y > 1300) break;
+    }
+    return { pts, end: 'miss', near: Math.round(near) };
+  }
+  toPath(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''); }
+  fire() {
+    cancelAnimationFrame(this.raf);
+    const shot = this.simulate(this.state.angle, this.state.power);
+    const old = this.state.pts.length ? [...this.state.old, this.toPath(this.state.pts)].slice(-4) : this.state.old;
+    const done = () => this.setState({
+      shown: shot.pts.length, hit: shot.end === 'hit',
+      message: shot.end === 'hit' ? 'Hit! Now try it against three bots that shoot back.'
+        : shot.end === 'star' ? 'Straight into the star. Aim wider and let gravity pull it round.'
+        : 'Missed by ' + shot.near + '. Use the trail to correct your next shot.'
+    });
+    this.setState({ pts: shot.pts, shown: 1, old, hit: false, message: 'Shot in flight.' });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    let n = 1;
+    const step = () => {
+      n += 1.5;
+      if (n >= shot.pts.length) { done(); return; }
+      this.setState({ shown: Math.floor(n) });
+      this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      angle: s.angle, power: s.power, angleText: s.angle + '°', powerText: s.power + '%',
+      setAngle: (e) => this.setState({ angle: Number(e.target.value) }),
+      setPower: (e) => this.setState({ power: Number(e.target.value) }),
+      fire: () => this.fire(),
+      aim: 'rotate(' + s.angle + ')',
+      trail: this.toPath(s.pts.slice(0, s.shown)) || 'M0 0',
+      oldTrails: s.old.join('') || 'M0 0',
+      contours: this.contours, hit: s.hit, message: s.message,
+      builds: [
+        { name: 'nflo', about: 'A calm place to manage work, made for neurodivergent solo contractors.', href: 'https://nflo.app/' },
+        { name: 'Family Board', about: 'The whole household’s week on a tablet in the kitchen.', href: 'https://familyboard.app/' },
+        { name: 'Simple MFA', about: 'Two-factor login for BigCommerce shops.', href: 'https://simplemfa.app/' },
+        { name: 'PC and Console Repairs', about: 'Post your broken console or PC, get it back working.', href: 'https://pcandconsolerepairs.co.uk/' },
+        { name: 'Photography', about: 'Pictures I’ve taken, with as few words as possible.', href: 'https://www.jamesplantphotography.co.uk/' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
