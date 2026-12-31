@@ -9,6 +9,7 @@ export const games = {
     id: "the-last-blossom",
     name: "The Last Blossom",
     url: "https://the-last-blossom.jamesplant.me/",
+    page: "/games/the-last-blossom",
   },
   drive: {
     id: "drive",

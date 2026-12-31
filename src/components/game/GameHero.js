@@ -1,7 +1,13 @@
 import Image from "next/image";
 import PlayLink from "@/components/site/PlayLink";
 
-export default function GameHero({ game, image, summary }) {
+export default function GameHero({
+  game,
+  image,
+  summary,
+  fadeClassName = "to-orbital",
+  buttonClassName = "cut-corners bg-orbital-action text-orbital [--cut:12px]",
+}) {
   return (
     <section>
       <div className="relative">
@@ -14,7 +20,7 @@ export default function GameHero({ game, image, summary }) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-b from-transparent to-orbital"
+          className={`absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-b from-transparent ${fadeClassName}`}
         />
       </div>
       <div className="relative -mt-[clamp(28px,5vw,84px)] px-gutter pb-24">
@@ -28,7 +34,7 @@ export default function GameHero({ game, image, summary }) {
           <PlayLink
             game={game}
             from="game_page"
-            className="cut-corners inline-flex min-h-[72px] items-center bg-orbital-action px-12 text-[26px] font-extrabold text-orbital [--cut:12px]"
+            className={`inline-flex min-h-[72px] items-center px-12 text-[26px] font-extrabold ${buttonClassName}`}
           >
             Play now
           </PlayLink>

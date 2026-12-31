@@ -124,13 +124,21 @@ export default function Home() {
               what you want to do, or tap the underlined words on a phone. It
               takes ten to fifteen minutes.
             </p>
-            <PlayLink
-              game={games.lastBlossom}
-              from="home"
-              className="inline-flex min-h-[56px] items-center bg-blossom-action px-7 font-bold text-blossom"
-            >
-              Play The Last Blossom
-            </PlayLink>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <PlayLink
+                game={games.lastBlossom}
+                from="home"
+                className="inline-flex min-h-[56px] items-center bg-blossom-action px-7 font-bold text-blossom"
+              >
+                Play The Last Blossom
+              </PlayLink>
+              <Link
+                href={games.lastBlossom.page}
+                className="py-3 font-medium text-white underline"
+              >
+                Try the opening and see how I made it
+              </Link>
+            </div>
           </div>
           <Image
             src="/img/games/last-blossom.png"
