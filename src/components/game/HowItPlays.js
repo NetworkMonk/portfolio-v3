@@ -1,6 +1,10 @@
-export default function HowItPlays({ title, rules }) {
+export default function HowItPlays({
+  title,
+  rules,
+  className = "bg-orbital-text text-[#0b1a22]",
+}) {
   return (
-    <section className="focus-dark bg-orbital-text px-gutter py-24 text-[#0b1a22]">
+    <section className={`focus-dark px-gutter py-24 ${className}`}>
       <div className="flex flex-wrap gap-x-20 gap-y-10">
         <h2 className="min-w-0 flex-[2_1_320px] text-[clamp(44px,5vw,72px)] font-extrabold leading-none tracking-[-0.02em]">
           {title}

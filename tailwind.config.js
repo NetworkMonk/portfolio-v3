@@ -24,6 +24,7 @@ module.exports = {
         blossom: {
           DEFAULT: "#1b1426",
           text: "#f6e7ee",
+          muted: "#b9a5c0",
           action: "#ff9ec4",
           line: "#4a3a55",
         },

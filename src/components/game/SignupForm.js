@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/track";
 
-export default function SignupForm() {
+export default function SignupForm({ className = "bg-orbital-action" }) {
   const [status, setStatus] = useState("idle");
 
   const submit = async (e) => {
@@ -28,7 +28,7 @@ export default function SignupForm() {
   };
 
   return (
-    <section className="focus-dark bg-orbital-action px-gutter py-[72px] text-[#04141b]">
+    <section className={`focus-dark px-gutter py-[72px] text-[#04141b] ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
         <div className="min-w-0 flex-[1_1_380px]">
           <h2 className="mb-2.5 text-[clamp(34px,3.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.02em]">
