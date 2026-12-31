@@ -2,111 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 16, 28, 36;
-  --background-end-rgb: 6, 8, 12;
-}
+@layer base {
+  :root {
+    --focus: #ffb35c;
+  }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-    scroll-behavior: smooth;
-}
+  body {
+    @apply bg-orbital text-orbital-text font-sans text-[20px] leading-[1.5];
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 }
 
-@keyframes animation-block {
-  0% {
-    opacity: 0;
-    transform: translateY(-150px);
+@layer components {
+  /* Light sections need a dark focus ring to stay visible. */
+  .focus-dark {
+    --focus: #14252d;
   }
-  25% {
-    opacity: 1;
+
+  /* Clipped corners also clip an outer focus ring, so it goes inside. */
+  .cut-corners {
+    clip-path: polygon(
+      var(--cut, 10px) 0,
+      calc(100% - var(--cut, 10px)) 0,
+      100% var(--cut, 10px),
+      100% calc(100% - var(--cut, 10px)),
+      calc(100% - var(--cut, 10px)) 100%,
+      var(--cut, 10px) 100%,
+      0 calc(100% - var(--cut, 10px)),
+      0 var(--cut, 10px)
+    );
   }
-  50% {
-    transform: translateY(5px);
+
+  .cut-corners:focus-visible {
+    outline-color: #020409;
+    outline-offset: -8px;
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
+
+  .draw-path {
+    stroke-dasharray: 1 2;
+    animation: draw-path 1.6s linear both;
   }
 }
 
-.animated-block {
-  animation-name: animation-block;
-  animation-duration: 2s;
-  animation-fill-mode: forwards;
-}
-
-@keyframes animation-in-right {
-  0% {
-    opacity: 0;
-    transform: translateX(-50px);
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: 1;
   }
-  100% {
-    opacity: 1;
-    transform: translateX(0px);
+  to {
+    stroke-dashoffset: 0;
   }
-}
-
-.in-right {
-  animation-name: animation-in-right;
-  animation-duration: 1s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
-}
-
-@keyframes animation-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
-  }
-}
-
-.in-up {
-  animation-name: animation-in-up;
-  animation-duration: 1s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
-}
-
-@keyframes animation-in-up-right {
-  0% {
-    opacity: 0;
-    transform: translate(-50px, 50px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0px, 0px);
-  }
-}
-
-.in-up-right {
-  animation-name: animation-in-up-right;
-  animation-duration: 1s;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955);
-}
-
-.in-view .in-up,
-.in-view .in-right,
-.in-view .in-up-right {
-  animation-play-state: running;
 }

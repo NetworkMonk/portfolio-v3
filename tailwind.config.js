@@ -1,25 +1,36 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      fontFamily: {
+        sans: ["var(--font-gabarito)", "system-ui", "sans-serif"],
+      },
+      spacing: {
+        gutter: "clamp(20px, 5vw, 72px)",
       },
       colors: {
-        brand: {
-          black: "#010A14",
-          orange: "#EE6123",
-          teal: "#028090",
-          white: "#ffffff",
-          platinum: "#D9D9D9",
+        orbital: {
+          DEFAULT: "#020409",
+          text: "#d3e2ea",
+          muted: "#9fb6c3",
+          action: "#56cdea",
+          message: "#ffc98a",
+          line: "#35505f",
         },
+        blossom: {
+          DEFAULT: "#1b1426",
+          text: "#f6e7ee",
+          action: "#ff9ec4",
+          line: "#4a3a55",
+        },
+        drive: { DEFAULT: "#c99f78", text: "#24170d", action: "#8a2c25" },
+        sim: { DEFAULT: "#17305c", text: "#dfe9fb" },
+        builds: { DEFAULT: "#e6edef", hover: "#d5e0e3", line: "#9fb0b6" },
+        ink: "#14252d",
       },
     },
   },

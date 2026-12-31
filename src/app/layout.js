@@ -1,19 +1,35 @@
 import { GoogleTagManager } from "@next/third-parties/google";
-import { montserrat } from "./fonts";
-import "./globals.css";
+import { Gabarito } from "next/font/google";
 import { ConsentForm } from "@/components/cookie-consent/ConsentForm";
+import { siteUrl } from "@/config/site";
+import "./globals.css";
+
+const gabarito = Gabarito({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+  display: "swap",
+  variable: "--font-gabarito",
+});
 
 export const metadata = {
-  title:
-    "James Plant | UK-Based Freelance Shopify, E-Commerce & Bespoke Web Application Developer",
+  metadataBase: new URL(siteUrl),
+  title: "James Plant | Game developer in Essex, UK",
   description:
-    "UK-based freelance developer with 20+ years of experience building Shopify stores, e-commerce solutions, and bespoke web applications. Expert in Next.js, React, and modern web technologies, delivering tailored solutions for businesses.",
+    "I make games. Play Orbital Warfare, artillery in orbit where gravity bends every shot, The Last Blossom, a text adventure, and DRIVE, my CV as a driving game.",
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: "James Plant",
+    locale: "en_GB",
+    url: "./",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${montserrat.className} min-h-screen`}>
+    <html lang="en" className={gabarito.variable}>
+      <body>
         {children}
         <ConsentForm />
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
